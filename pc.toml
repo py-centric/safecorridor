@@ -1,0 +1,15 @@
+# PyCentric Workspace Configuration (ADR-L0-CLI-01)
+schema_version = "1.0.0"
+
+[project]
+name = "safecorridor"
+version = "0.1.0"
+layer = "L3"
+engagement_tier = "internal"
+license_posture = "foss-commercial"
+license = "LicenseRef-PyCentric-Proprietary"
+visibility = "private"
+
+[ai]
+free_models_allowed = true
+model_policy_note = "Proprietary commercial; owner approved free external models (2026-12-10)"
