@@ -148,21 +148,11 @@ export const SafeRoutesPanel: React.FC<SafeRoutesPanelProps> = ({
         priority,
         hazards,
         lightingSummary: {
-          averageCorridorIlluminationPercent: avgLighting,
-          outageSegments: lightingSegments.filter((l) => l.status === 'outage')
+          avgLightingPercent: avgLighting,
+          darkCorridorCount: lightingSegments.filter((l) => l.status === 'outage')
             .length,
         },
-        weather: weather
-          ? {
-              condition: weather.condition,
-              label: weather.label,
-              temperatureC: weather.temperatureC,
-              visibilityKm: weather.visibilityKm,
-              precipitationMm: weather.precipitationMm,
-              windKph: weather.windKph,
-              roadSurface: weather.roadSurface,
-            }
-          : null,
+        weather: weather ?? undefined,
         candidateRoutes: routes,
       });
 

@@ -159,7 +159,7 @@ export default function App() {
     setLiveWeather({
       ...WEATHER_SCENARIO_PRESETS.clear,
       observedAt: new Date().toISOString(),
-      source: 'Sovereign Corridor Baseline Telemetry',
+      source: 'override',
     });
   }, [userLocation.lat, userLocation.lng, isOffline, weatherRefreshNonce]);
 
