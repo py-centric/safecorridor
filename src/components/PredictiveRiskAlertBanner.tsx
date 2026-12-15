@@ -38,7 +38,7 @@ export const PredictiveRiskAlertBanner: React.FC<PredictiveRiskAlertBannerProps>
       role="status"
       aria-live="polite"
       data-testid="predictive-risk-alert"
-      className={`absolute top-2.5 left-2.5 right-32 sm:right-auto sm:max-w-[320px] lg:max-w-md z-20 m3-glass-hud border ${borderClass} p-3 sm:p-3.5 lg:p-4 text-left`}
+      className={`absolute top-12 left-2.5 right-3 sm:right-auto sm:max-w-[320px] lg:max-w-md z-20 m3-glass-hud border ${borderClass} p-3 sm:p-3.5 lg:p-4 text-left`}
     >
       <div className="flex items-start gap-2.5 sm:gap-3">
         <div

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { X } from 'lucide-react';
 import type { HazardCategory, HazardSeverity, LatLngPoint, RoadHazard } from '../types/safety';
 import { CATEGORY_ORDER, HAZARD_CATEGORIES } from './HazardBadgeMeta';
@@ -22,6 +22,17 @@ export const ReportHazardModal: React.FC<ReportHazardModalProps> = ({
   const [corridorName, setCorridorName] = useState('');
   const [description, setDescription] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (open && !dialog.open) {
+      dialog.showModal();
+    } else if (!open && dialog.open) {
+      dialog.close();
+    }
+  }, [open]);
 
   if (!open) return null;
 
@@ -68,21 +79,28 @@ export const ReportHazardModal: React.FC<ReportHazardModalProps> = ({
   };
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
+    <dialog
+      ref={dialogRef}
+      closedby="any"
       aria-labelledby="report-hazard-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4"
+      onCancel={(e) => {
+        e.preventDefault();
+        onClose();
+      }}
+      onClick={(e) => {
+        if (e.target === dialogRef.current) onClose();
+      }}
+      className="fixed inset-0 z-50 m-auto w-full max-w-lg bg-transparent p-4 backdrop:bg-black/75 backdrop:backdrop-blur-sm open:flex open:items-center open:justify-center"
     >
       <div className="w-full max-w-lg bg-[#111827] border border-slate-700 rounded-2xl shadow-2xl overflow-hidden">
         <div className="px-6 py-4 border-b border-slate-800 flex items-center justify-between">
           <div>
-            <h2
+            <h1
               id="report-hazard-title"
               className="text-base font-semibold text-white"
             >
               Report Real-Time Road Hazard
-            </h2>
+            </h1>
             <p className="text-xs text-slate-400 mt-0.5">
               Pinned near your current GPS ({userLocation.lat.toFixed(4)},{' '}
               {userLocation.lng.toFixed(4)})
@@ -225,6 +243,6 @@ export const ReportHazardModal: React.FC<ReportHazardModalProps> = ({
           </div>
         </form>
       </div>
-    </div>
+    </dialog>
   );
 };

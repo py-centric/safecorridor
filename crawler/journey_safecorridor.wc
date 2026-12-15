@@ -1,0 +1,8 @@
+# SafeCorridor Customer Journey Regression Script
+# Validate: webcrawler run crawler/journey_safecorridor.wc --dry-run
+
+goto "http://127.0.0.1:8109/"
+wait for_selector "#root", 10000
+verify "[data-testid='predictive-risk-alert']" exists
+extract "h1, h2" as safe_heading
+print "SafeCorridor journey check completed"

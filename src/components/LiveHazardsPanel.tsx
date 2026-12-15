@@ -163,8 +163,8 @@ export const LiveHazardsPanel: React.FC<LiveHazardsPanelProps> = ({
       </div>
 
       {/* Street Lighting Availability Monitor */}
-      <div className="p-4 m3-glass-card space-y-2.5">
-        <div className="flex items-center justify-between gap-2">
+      <div className="p-4 m3-glass-card space-y-2.5 mb-20 sm:mb-0">
+        <div className="flex flex-col items-start sm:flex-row sm:items-center sm:justify-between gap-2">
           <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-100">
             <LampFloor className="w-3.5 h-3.5 text-amber-400" aria-hidden="true" />
             <span>Corridor Street Lighting</span>
@@ -173,7 +173,7 @@ export const LiveHazardsPanel: React.FC<LiveHazardsPanelProps> = ({
             type="button"
             onClick={onToggleLightingOverlay}
             aria-pressed={showLightingOverlay}
-            className={`px-2.5 py-1 text-[11px] font-medium cursor-pointer ${
+            className={`px-2.5 py-1 text-[11px] font-medium cursor-pointer shrink-0 ${
               showLightingOverlay
                 ? 'm3-tonal-btn-active'
                 : 'm3-tonal-btn text-slate-300 hover:text-white'
