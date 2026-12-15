@@ -18,7 +18,7 @@ import type {
   WeatherConditionKind,
   WeatherConditions,
   WeatherImpactBreakdown,
-} from '../types/safety.ts';
+} from '../types/safety';
 
 export const SOUTH_AFRICA_CENTER: LatLngPoint = {
   lat: -28.4793,

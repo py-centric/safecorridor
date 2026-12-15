@@ -21,8 +21,8 @@ import {
   isWithinSouthAfrica,
   rankProximityAlerts,
   summarizeSafetyMetrics,
-} from './safetyEngine.ts';
-import type { HazardCategory } from '../types/safety.ts';
+} from './safetyEngine';
+import type { HazardCategory } from '../types/safety';
 
 test('computeRouteSafetyScore penalizes night lighting deficit and hijacking risk', () => {
   const safeScore = computeRouteSafetyScore({

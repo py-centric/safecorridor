@@ -1,0 +1,6 @@
+{
+  "name": "SafeCorridor",
+  "description": "Real-time road safety navigation with hazard alerts, crime and hijacking probability zones, street lighting visibility, predictive AI safest routes, offline corridor maps, trusted circle tracking, and an immediate panic emergency system.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

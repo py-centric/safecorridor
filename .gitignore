@@ -1,5 +1,8 @@
 node_modules/
+build/
 dist/
-dist-afrihost/
-.env
+coverage/
+.DS_Store
 *.log
+.env*
+!.env.example

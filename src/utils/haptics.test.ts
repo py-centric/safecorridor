@@ -5,7 +5,7 @@ import {
   describeHapticPattern,
   isHapticsSupported,
   triggerHaptic,
-} from './haptics.ts';
+} from './haptics';
 
 test('triggerHaptic dispatches exact SOS pattern when enabled and supported', () => {
   const calls: Array<number | number[]> = [];
